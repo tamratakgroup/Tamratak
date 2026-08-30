@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مناسباتكم الفاخرة | تمرتك للتمور</title>
+    <meta name="description" content="باقات تمور فاخرة لكل المناسبات - رمضان، الأعياد، الأفراح، التخرج. اطلب الآن!">
+    <link rel="icon" href="assets/logo-tamratak.png" type="image/png">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="seasons.css">
+    <link rel="stylesheet" href="enhancements.css">
+</head>
+
+<body>
+    <nav class="sn-nav">
+        <a href="index.html" class="sn-brand">
+            <img src="assets/logo-tamratak.png" alt="تمرتك">
+            <span>تمرتك</span>
+        </a>
+        <ul class="sn-links">
+            <li><a href="index.html">الرئيسية</a></li>
+            <li><a href="#occasions">المناسبات</a></li>
+            <li><a href="giftcard.html">بطاقة هدية</a></li>
+            <li><a href="order.html" class="sn-cta">اطلب الآن</a></li>
+        </ul>
+        <button class="sn-menu-btn" onclick="toggleMenu()"><i class="fas fa-bars" id="menuIcon"></i></button>
+    </nav>
+
+    <div class="sn-stars-bg" id="starsBg"></div>
+
+    <section class="sn-hero" id="hero">
+        <div class="sn-hero-bg"></div>
+        <div class="sn-hero-inner">
+            <div class="sn-season-label" id="seasonLabel">✨ مناسباتكم الفاخرة</div>
+            <h1 class="sn-hero-title" id="heroTitle">كل مناسبة تستحق<br><span class="sn-gold">أفخر التمور</span></h1>
+            <p class="sn-hero-sub" id="heroSub">اختر مناسبتك وسنصنع لك باقة تمور فاخرة تليق بكل لحظة</p>
+            <div class="sn-countdown-wrap" id="heroCountdown"></div>
+            <div class="sn-hero-btns">
+                <a href="#occasions" class="sn-btn sn-btn-gold"><i class="fas fa-gift"></i> اختر باقتك</a>
+                <a href="giftcard.html" class="sn-btn sn-btn-outline"><i class="fas fa-envelope-open-text"></i> بطاقة
+                    هدية</a>
+                <a href="https://wa.me/201558438468" class="sn-btn sn-btn-wa" target="_blank"><i
+                        class="fab fa-whatsapp"></i> واتساب</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="sn-section" id="occasions">
+        <div class="sn-container">
+            <div class="sn-sec-head">
+                <div class="sn-sec-tag">مناسباتنا</div>
+                <h2 class="sn-sec-title">باقات لكل <span class="sn-gold">مناسبة</span></h2>
+                <div class="sn-divider"></div>
+                <p class="sn-sec-desc">من رمضان الكريم إلى الأفراح.. لدينا الباقة المثالية لكل لحظة</p>
+            </div>
+            <div class="sn-occ-grid" id="occasionsGrid"></div>
+        </div>
+    </section>
+
+    <section class="sn-section" style="padding-top:0">
+        <div class="sn-container">
+            <div class="sn-offer-banner">
+                <div class="sn-offer-badge">🎁</div>
+                <h3 class="sn-offer-title">توصيل مجاني لطلبات +500 ج</h3>
+                <p class="sn-offer-sub">داخل المحافظة | تسليم سريع وآمن في موعدك</p>
+                <a href="https://wa.me/201558438468?text=أريد الاستفسار عن العروض المتاحة" class="sn-btn sn-btn-gold"
+                    target="_blank">
+                    <i class="fab fa-whatsapp"></i> تواصل للحجز
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="sn-section">
+        <div class="sn-container">
+            <div class="sn-sec-head">
+                <div class="sn-sec-tag">مميزاتنا</div>
+                <h2 class="sn-sec-title">لماذا <span class="sn-gold">تمرتك؟</span></h2>
+                <div class="sn-divider"></div>
+            </div>
+            <div class="sn-why-grid">
+                <div class="sn-why-card">
+                    <div class="sn-why-icon">🌴</div>
+                    <div class="sn-why-title">أجود التمور</div>
+                    <p class="sn-why-text">نختار أفضل أصناف التمور المحشوة بالمكسرات الفاخرة</p>
+                </div>
+                <div class="sn-why-card">
+                    <div class="sn-why-icon">🎨</div>
+                    <div class="sn-why-title">تغليف فاخر</div>
+                    <p class="sn-why-text">علب مصممة بعناية تليق بكل مناسبة وتُبهر كل شخص</p>
+                </div>
+                <div class="sn-why-card">
+                    <div class="sn-why-icon">⚡</div>
+                    <div class="sn-why-title">تسليم سريع</div>
+                    <p class="sn-why-text">نلتزم بمواعيد التسليم مهما كانت المناسبة</p>
+                </div>
+                <div class="sn-why-card">
+                    <div class="sn-why-icon">✏️</div>
+                    <div class="sn-why-title">تخصيص كامل</div>
+                    <p class="sn-why-text">اختر الشكل والمقاس والطباعة والألوان التي تريدها</p>
+                </div>
+                <div class="sn-why-card">
+                    <div class="sn-why-icon">💬</div>
+                    <div class="sn-why-title">خدمة ممتازة</div>
+                    <p class="sn-why-text">متاحون على واتساب طوال اليوم لخدمتك</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="sn-footer">
+        <p>جميع الحقوق محفوظة &copy; 2026 تمرتك للتمور الفاخرة &nbsp;|&nbsp;
+            <a href="index.html">الرئيسية</a> &nbsp;|&nbsp;
+            <a href="order.html">اطلب الآن</a> &nbsp;|&nbsp;
+            <a href="giftcard.html">بطاقة هدية</a>
+        </p>
+    </footer>
+
+    <a href="https://wa.me/201558438468" class="sn-float-wa" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+    <script src="seasons.js"></script>
+    <script src="enhancements.js"></script>
+</body>
+
+</html>

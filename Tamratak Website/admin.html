@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم | تمرتك</title>
+    <link rel="icon" href="assets/logo-tamratak.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --color-primary-dark: #3e2723;
+            --color-primary: #5d4037;
+            --color-accent: #c5a059;
+            --color-accent-light: #b8860b;
+            --color-bg: #0f0a08;
+            --color-bg-card: #1a1108;
+            --color-bg-card2: #241810;
+            --color-text: #f5efe6;
+            --color-text-muted: #a89070;
+            --color-border: rgba(197, 160, 89, 0.2);
+            --color-success: #2ecc71;
+            --color-danger: #e74c3c;
+            --color-warning: #f39c12;
+            --font-heading: 'Amiri', serif;
+            --font-body: 'Tajawal', sans-serif;
+            --radius: 12px;
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--color-bg);
+            color: var(--color-text);
+            direction: rtl;
+            min-height: 100vh;
+        }
+
+        /* Top Bar */
+        .admin-topbar {
+            background: linear-gradient(135deg, var(--color-primary-dark), #2b1b18);
+            border-bottom: 2px solid var(--color-accent);
+            padding: 0.8rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .admin-topbar .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: var(--font-heading);
+            font-size: 1.4rem;
+            color: var(--color-accent);
+        }
+
+        .admin-topbar .brand img {
+            height: 40px;
+        }
+
+        .topbar-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 20px;
+            border-radius: 50px;
+            font-family: var(--font-body);
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            border: none;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--color-accent);
+            color: #2b1b18;
+        }
+
+        .btn-primary:hover {
+            background: var(--color-accent-light);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(197, 160, 89, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--color-accent);
+            border: 1.5px solid var(--color-accent);
+        }
+
+        .btn-outline:hover {
+            background: var(--color-accent);
+            color: #2b1b18;
+        }
+
+        .btn-danger {
+            background: var(--color-danger);
+            color: white;
+            padding: 6px 14px;
+            font-size: 0.8rem;
+        }
+
+        .btn-danger:hover {
+            background: #c0392b;
+        }
+
+        .btn-edit {
+            background: rgba(197, 160, 89, 0.15);
+            color: var(--color-accent);
+            padding: 6px 14px;
+            font-size: 0.8rem;
+            border: 1px solid var(--color-border);
+        }
+
+        .btn-edit:hover {
+            background: var(--color-accent);
+            color: #2b1b18;
+        }
+
+        .btn-sm {
+            padding: 5px 12px;
+            font-size: 0.78rem;
+        }
+
+        /* Layout */
+        .admin-layout {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            min-height: calc(100vh - 62px);
+        }
+
+        /* Sidebar */
+        .admin-sidebar {
+            background: var(--color-bg-card);
+            border-left: 1px solid var(--color-border);
+            padding: 2rem 1rem;
+        }
+
+        .sidebar-section {
+            margin-bottom: 2rem;
+        }
+
+        .sidebar-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--color-text-muted);
+            padding: 0 0.5rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .sidebar-nav a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px;
+            border-radius: var(--radius);
+            color: var(--color-text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.2s;
+            margin-bottom: 4px;
+        }
+
+        .sidebar-nav a:hover,
+        .sidebar-nav a.active {
+            background: rgba(197, 160, 89, 0.12);
+            color: var(--color-accent);
+        }
+
+        .sidebar-nav a i {
+            width: 20px;
+            text-align: center;
+        }
+
+        .stats-mini {
+            background: var(--color-bg-card2);
+            border-radius: var(--radius);
+            padding: 1rem;
+            text-align: center;
+            border: 1px solid var(--color-border);
+        }
+
+        .stats-mini .num {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--color-accent);
+            font-family: var(--font-body);
+        }
+
+        .stats-mini .lbl {
+            font-size: 0.8rem;
+            color: var(--color-text-muted);
+        }
+
+        /* Main Content */
+        .admin-main {
+            padding: 2rem;
+            overflow-y: auto;
+        }
+
+        .page-section {
+            display: none;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        .page-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .page-header h1 {
+            font-family: var(--font-heading);
+            color: var(--color-accent);
+            font-size: 1.8rem;
+        }
+
+        /* Form */
+        .form-card {
+            background: var(--color-bg-card);
+            border-radius: var(--radius);
+            padding: 2rem;
+            border: 1px solid var(--color-border);
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .form-card h3 {
+            font-family: var(--font-heading);
+            color: var(--color-accent);
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.2rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--color-text-muted);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            background: var(--color-bg-card2);
+            border: 1.5px solid var(--color-border);
+            border-radius: 8px;
+            padding: 10px 14px;
+            color: var(--color-text);
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            transition: border-color 0.2s;
+            resize: vertical;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--color-accent);
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-start;
+            margin-top: 1.5rem;
+        }
+
+        /* Testimonials Table */
+        .testimonials-table-wrapper {
+            background: var(--color-bg-card);
+            border-radius: var(--radius);
+            overflow: hidden;
+            border: 1px solid var(--color-border);
+            box-shadow: var(--shadow);
+        }
+
+        .table-toolbar {
+            padding: 1rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--color-border);
+            background: var(--color-bg-card2);
+        }
+
+        .table-toolbar h3 {
+            color: var(--color-accent);
+            font-size: 1rem;
+            font-family: var(--font-heading);
+        }
+
+        .search-input {
+            background: var(--color-bg);
+            border: 1px solid var(--color-border);
+            border-radius: 50px;
+            padding: 6px 16px;
+            color: var(--color-text);
+            font-family: var(--font-body);
+            width: 220px;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--color-accent);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: rgba(197, 160, 89, 0.08);
+        }
+
+        thead th {
+            padding: 12px 15px;
+            text-align: right;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--color-accent);
+            font-weight: 600;
+        }
+
+        tbody tr {
+            border-bottom: 1px solid rgba(197, 160, 89, 0.06);
+            transition: background 0.2s;
+        }
+
+        tbody tr:hover {
+            background: rgba(197, 160, 89, 0.05);
+        }
+
+        tbody tr:last-child {
+            border-bottom: none;
+        }
+
+        tbody td {
+            padding: 12px 15px;
+            font-size: 0.9rem;
+            color: var(--color-text);
+            vertical-align: middle;
+        }
+
+        .td-name {
+            font-weight: 600;
+            color: var(--color-text);
+        }
+
+        .td-role {
+            color: var(--color-text-muted);
+            font-size: 0.8rem;
+        }
+
+        .td-text {
+            max-width: 300px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            color: var(--color-text-muted);
+        }
+
+        .td-stars {
+            color: #f39c12;
+            font-size: 0.9rem;
+        }
+
+        .td-date {
+            color: var(--color-text-muted);
+            font-size: 0.8rem;
+        }
+
+        .action-btns {
+            display: flex;
+            gap: 6px;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--color-primary-dark);
+            border: 1px solid var(--color-accent);
+            color: var(--color-text);
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            z-index: 9999;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .toast.success {
+            border-color: var(--color-success);
+        }
+
+        .toast.success i {
+            color: var(--color-success);
+        }
+
+        .toast.error {
+            border-color: var(--color-danger);
+        }
+
+        .toast.error i {
+            color: var(--color-danger);
+        }
+
+        /* Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 500;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--color-bg-card);
+            border-radius: var(--radius);
+            padding: 2rem;
+            border: 1px solid var(--color-border);
+            width: 90%;
+            max-width: 560px;
+            box-shadow: var(--shadow);
+            animation: modalIn 0.3s ease;
+        }
+
+        @keyframes modalIn {
+            from {
+                transform: scale(0.9);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-header h3 {
+            font-family: var(--font-heading);
+            color: var(--color-accent);
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            color: var(--color-text-muted);
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .modal-close:hover {
+            color: var(--color-danger);
+        }
+
+        /* Delete Confirm */
+        .delete-confirm-box {
+            text-align: center;
+            padding: 1rem 0;
+        }
+
+        .delete-confirm-box i {
+            font-size: 3rem;
+            color: var(--color-danger);
+            margin-bottom: 1rem;
+        }
+
+        .delete-confirm-box p {
+            color: var(--color-text-muted);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .delete-confirm-box .name-to-delete {
+            color: var(--color-text);
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .admin-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .admin-sidebar {
+                display: none;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 3rem 2rem;
+            color: var(--color-text-muted);
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            opacity: 0.4;
+        }
+
+        .empty-state p {
+            font-size: 1rem;
+        }
+
+        /* Badge */
+        .badge {
+            display: inline-block;
+            background: rgba(197, 160, 89, 0.15);
+            color: var(--color-accent);
+            border: 1px solid rgba(197, 160, 89, 0.3);
+            border-radius: 50px;
+            padding: 2px 10px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        /* DB Status Bar */
+        .db-status-bar {
+            background: linear-gradient(135deg, rgba(46, 204, 113, 0.08), rgba(26, 17, 8, 0.5));
+            border: 1px solid rgba(46, 204, 113, 0.25);
+            border-radius: var(--radius);
+            padding: 12px 18px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 1.5rem;
+            font-size: 0.85rem;
+        }
+
+        .db-status-bar .db-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--color-success);
+            box-shadow: 0 0 8px rgba(46, 204, 113, 0.6);
+            animation: pulse-dot 2s infinite;
+            flex-shrink: 0;
+        }
+
+        @keyframes pulse-dot {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.6;
+                transform: scale(1.3);
+            }
+        }
+
+        .db-status-bar .db-info {
+            flex: 1;
+            color: var(--color-text-muted);
+        }
+
+        .db-status-bar .db-info strong {
+            color: var(--color-success);
+        }
+
+        /* Export Info Box */
+        .export-info {
+            background: rgba(197, 160, 89, 0.06);
+            border: 1px solid rgba(197, 160, 89, 0.15);
+            border-right: 3px solid var(--color-accent);
+            border-radius: 8px;
+            padding: 14px 16px;
+            margin-bottom: 1.5rem;
+            font-size: 0.83rem;
+            color: var(--color-text-muted);
+            line-height: 1.7;
+        }
+
+        .export-info strong {
+            color: var(--color-accent);
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .btn-export {
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            color: white;
+        }
+
+        .btn-export:hover {
+            background: linear-gradient(135deg, #27ae60, #1e8449);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(46, 204, 113, 0.35);
+        }
+
+        /* Live Preview Section */
+        .preview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .preview-card {
+            background: var(--color-bg-card);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            position: relative;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .preview-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .preview-card .quote-i {
+            font-size: 1.5rem;
+            color: var(--color-accent);
+            opacity: 0.4;
+            margin-bottom: 0.8rem;
+        }
+
+        .preview-card .p-stars {
+            color: #f39c12;
+            margin-bottom: 0.6rem;
+            font-size: 0.9rem;
+        }
+
+        .preview-card .p-text {
+            color: var(--color-text-muted);
+            font-size: 0.9rem;
+            line-height: 1.7;
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        .preview-card .p-name {
+            font-weight: 700;
+            color: var(--color-accent);
+        }
+
+        .preview-card .p-role {
+            color: var(--color-text-muted);
+            font-size: 0.78rem;
+        }
+
+        .preview-card .p-actions {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            display: flex;
+            gap: 5px;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        .preview-card:hover .p-actions {
+            opacity: 1;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Top Bar -->
+    <div class="admin-topbar">
+        <div class="brand">
+            <img src="assets/logo-tamratak.png" alt="تمرتك">
+            <span>لوحة تحكم | تمرتك</span>
+        </div>
+        <div class="topbar-actions">
+            <button class="btn btn-export" onclick="exportDB()" title="حفظ التعديلات في ملف testimonials-db.js">
+                <i class="fas fa-download"></i> حفظ في الملف
+            </button>
+            <a href="index.html" class="btn btn-outline" target="_blank">
+                <i class="fas fa-external-link-alt"></i> الموقع الرئيسي
+            </a>
+        </div>
+    </div>
+
+    <!-- Layout -->
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <div class="sidebar-section">
+                <div class="stats-mini">
+                    <div class="num" id="totalCount">0</div>
+                    <div class="lbl">إجمالي الشهادات</div>
+                </div>
+            </div>
+            <div class="sidebar-section">
+                <div class="sidebar-label">الإجراءات</div>
+                <nav class="sidebar-nav">
+                    <a href="#" class="active" onclick="showSection('testimonials'); return false;">
+                        <i class="fas fa-comments"></i> إدارة الشهادات
+                    </a>
+                    <a href="#" onclick="showSection('add'); return false;">
+                        <i class="fas fa-plus-circle"></i> إضافة شهادة
+                    </a>
+                    <a href="#" onclick="showSection('preview'); return false;">
+                        <i class="fas fa-eye"></i> معاينة مباشرة
+                    </a>
+                    <a href="#" onclick="exportDB(); return false;" style="color: #2ecc71;">
+                        <i class="fas fa-save"></i> حفظ في الملف
+                    </a>
+                    <a href="#" onclick="resetDB(); return false;">
+                        <i class="fas fa-undo"></i> استعادة الافتراضية
+                    </a>
+                </nav>
+            </div>
+            <div class="sidebar-section">
+                <div class="sidebar-label">روابط سريعة</div>
+                <nav class="sidebar-nav">
+                    <a href="index.html" target="_blank">
+                        <i class="fas fa-home"></i> الصفحة الرئيسية
+                    </a>
+                    <a href="order.html" target="_blank">
+                        <i class="fas fa-shopping-bag"></i> صفحة الطلبات
+                    </a>
+                </nav>
+            </div>
+        </aside>
+
+        <!-- Main -->
+        <main class="admin-main">
+
+            <!-- === Testimonials List Section === -->
+            <div id="section-testimonials" class="page-section active">
+
+                <!-- DB Status Bar -->
+                <div class="db-status-bar">
+                    <div class="db-dot"></div>
+                    <div class="db-info">
+                        <strong>قاعدة البيانات نشطة</strong>
+                        جميع التعديلات تُحفظ تلقائياً في قاعدة البيانات (localStorage) وتظهر فوراً على الموقع.
+                        لحفظ دائم في الملف اضغط <strong>"حفظ في الملف"</strong> وضع الملف المُحمَّل مكان
+                        <code>testimonials-db.js</code>.
+                    </div>
+                </div>
+
+                <div class="page-header">
+                    <h1><i class="fas fa-database"></i> الشهادات في قاعدة البيانات</h1>
+                    <button class="btn btn-primary" onclick="showSection('add')">
+                        <i class="fas fa-plus"></i> إضافة جديدة
+                    </button>
+                </div>
+
+                <div class="testimonials-table-wrapper">
+                    <div class="table-toolbar">
+                        <h3>قائمة الشهادات <span class="badge" id="listCount">0</span></h3>
+                        <input type="text" class="search-input" id="searchInput" placeholder="ابحث باسم العميل..."
+                            oninput="filterTestimonials(this.value)">
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>الاسم</th>
+                                <th>الدور</th>
+                                <th>نص الشهادة</th>
+                                <th>التقييم</th>
+                                <th>التاريخ</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="testimonialsTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- === Add / Edit Section === -->
+            <div id="section-add" class="page-section">
+                <div class="page-header">
+                    <h1 id="formTitle"><i class="fas fa-plus-circle"></i> إضافة شهادة جديدة</h1>
+                    <button class="btn btn-outline" onclick="showSection('testimonials')">
+                        <i class="fas fa-arrow-right"></i> العودة
+                    </button>
+                </div>
+
+                <div class="export-info">
+                    <strong><i class="fas fa-info-circle"></i> كيف تعمل قاعدة البيانات؟</strong>
+                    - بمجرد الحفظ، تُخزَّن الشهادة فوراً في قاعدة البيانات وتظهر على الصفحة الرئيسية.<br>
+                    - لجعل التغييرات دائمة (تبقى حتى بعد مسح المتصفح)، اضغط <strong>"حفظ في الملف"</strong> من الشريط
+                    العلوي.<br>
+                    - ضع الملف المُحمَّل مكان ملف <code>testimonials-db.js</code> في مجلد الموقع.
+                </div>
+
+                <div class="form-card">
+                    <h3><i class="fas fa-edit"></i> بيانات الشهادة</h3>
+                    <form id="testimonialForm" onsubmit="handleFormSubmit(event)">
+                        <input type="hidden" id="editId" value="">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="inputName">اسم العميل *</label>
+                                <input type="text" id="inputName" placeholder="مثال: أحمد محمد" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="inputRole">الدور / الوصف</label>
+                                <input type="text" id="inputRole" placeholder="مثال: عميل مميز">
+                            </div>
+                            <div class="form-group full">
+                                <label for="inputText">نص الشهادة *</label>
+                                <textarea id="inputText" placeholder="اكتب نص الشهادة هنا..." required></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="inputStars">التقييم (نجوم)</label>
+                                <select id="inputStars">
+                                    <option value="5">⭐⭐⭐⭐⭐ - ممتاز</option>
+                                    <option value="4">⭐⭐⭐⭐ - جيد جداً</option>
+                                    <option value="3">⭐⭐⭐ - جيد</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary" id="submitBtn">
+                                <i class="fas fa-save"></i> حفظ الشهادة
+                            </button>
+                            <button type="button" class="btn btn-outline" onclick="clearForm()">
+                                <i class="fas fa-times"></i> إلغاء
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- === Live Preview Section === -->
+            <div id="section-preview" class="page-section">
+                <div class="page-header">
+                    <h1><i class="fas fa-eye"></i> معاينة الشهادات</h1>
+                    <span style="color: var(--color-text-muted); font-size: 0.85rem;">
+                        هكذا تظهر الشهادات على الصفحة الرئيسية
+                    </span>
+                </div>
+                <div class="preview-grid" id="previewGrid">
+                    <!-- Rendered by JS -->
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Delete Confirm Modal -->
+    <div class="modal-overlay" id="deleteModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>تأكيد الحذف</h3>
+                <button class="modal-close" onclick="closeDeleteModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="delete-confirm-box">
+                <i class="fas fa-trash-alt"></i>
+                <p>هل أنت متأكد من حذف شهادة<br><span class="name-to-delete" id="deleteTargetName"></span>؟<br>هذا
+                    الإجراء لا يمكن التراجع عنه.</p>
+                <div style="display:flex; gap:1rem; justify-content:center;">
+                    <button class="btn btn-danger" onclick="confirmDelete()">
+                        <i class="fas fa-trash"></i> نعم، احذف
+                    </button>
+                    <button class="btn btn-outline" onclick="closeDeleteModal()">إلغاء</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMsg"></span>
+    </div>
+
+    <!-- Scripts -->
+    <script src="testimonials-db.js"></script>
+    <script>
+        let deleteTargetId = null;
+        let allData = [];
+
+        // =========== INIT ===========
+        document.addEventListener('DOMContentLoaded', () => {
+            loadTable();
+            updateCounts();
+        });
+
+        // =========== Section Navigation ===========
+        function showSection(name) {
+            document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+            document.getElementById('section-' + name).classList.add('active');
+            document.querySelectorAll('.sidebar-nav a').forEach(a => a.classList.remove('active'));
+
+            if (name === 'add') {
+                document.querySelectorAll('.sidebar-nav a')[1]?.classList.add('active');
+                document.getElementById('formTitle').innerHTML = '<i class="fas fa-plus-circle"></i> إضافة شهادة جديدة';
+                document.getElementById('submitBtn').innerHTML = '<i class="fas fa-save"></i> حفظ الشهادة';
+                clearForm();
+            } else if (name === 'preview') {
+                document.querySelectorAll('.sidebar-nav a')[2]?.classList.add('active');
+                loadPreview();
+            } else {
+                document.querySelectorAll('.sidebar-nav a')[0]?.classList.add('active');
+                loadTable();
+            }
+        }
+
+        // =========== Load Table ===========
+        function loadTable(data = null) {
+            allData = data || TestimonialsDB.getAll();
+            const tbody = document.getElementById('testimonialsTableBody');
+            document.getElementById('listCount').textContent = allData.length;
+            document.getElementById('totalCount').textContent = TestimonialsDB.getAll().length;
+
+            if (allData.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7"><div class="empty-state"><i class="fas fa-inbox"></i><p>لا توجد شهادات بعد</p></div></td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = allData.map((t, i) => `
+                <tr>
+                    <td>${i + 1}</td>
+                    <td>
+                        <div class="td-name">${t.name}</div>
+                    </td>
+                    <td><span class="badge">${t.role}</span></td>
+                    <td class="td-text" title="${t.text}">${t.text}</td>
+                    <td class="td-stars">${'⭐'.repeat(t.stars || 5)}</td>
+                    <td class="td-date">${t.date || ''}</td>
+                    <td>
+                        <div class="action-btns">
+                            <button class="btn btn-edit" onclick="editTestimonial(${t.id})">
+                                <i class="fas fa-pen"></i> تعديل
+                            </button>
+                            <button class="btn btn-danger" onclick="openDeleteModal(${t.id}, '${t.name}')">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // =========== Search ===========
+        function filterTestimonials(query) {
+            const all = TestimonialsDB.getAll();
+            const filtered = all.filter(t =>
+                t.name.includes(query) || t.text.includes(query) || t.role.includes(query)
+            );
+            loadTable(filtered);
+        }
+
+        // =========== Add / Edit Form ===========
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            const editId = document.getElementById('editId').value;
+            const data = {
+                name: document.getElementById('inputName').value.trim(),
+                role: document.getElementById('inputRole').value.trim() || 'عميل مميز',
+                text: document.getElementById('inputText').value.trim(),
+                stars: parseInt(document.getElementById('inputStars').value)
+            };
+
+            if (editId) {
+                TestimonialsDB.update(parseInt(editId), data);
+                showToast('تم تعديل الشهادة بنجاح!', 'success');
+            } else {
+                TestimonialsDB.add(data);
+                showToast('تمت إضافة الشهادة بنجاح!', 'success');
+            }
+
+            clearForm();
+            showSection('testimonials');
+            updateCounts();
+        }
+
+        // =========== Edit ===========
+        function editTestimonial(id) {
+            const all = TestimonialsDB.getAll();
+            const t = all.find(x => x.id === id);
+            if (!t) return;
+
+            document.getElementById('editId').value = t.id;
+            document.getElementById('inputName').value = t.name;
+            document.getElementById('inputRole').value = t.role;
+            document.getElementById('inputText').value = t.text;
+            document.getElementById('inputStars').value = t.stars || 5;
+
+            document.getElementById('formTitle').innerHTML = '<i class="fas fa-edit"></i> تعديل الشهادة';
+            document.getElementById('submitBtn').innerHTML = '<i class="fas fa-save"></i> حفظ التعديلات';
+            showSection('add');
+        }
+
+        // =========== Delete ===========
+        function openDeleteModal(id, name) {
+            deleteTargetId = id;
+            document.getElementById('deleteTargetName').textContent = name;
+            document.getElementById('deleteModal').classList.add('open');
+        }
+
+        function closeDeleteModal() {
+            document.getElementById('deleteModal').classList.remove('open');
+            deleteTargetId = null;
+        }
+
+        function confirmDelete() {
+            if (deleteTargetId === null) return;
+            TestimonialsDB.delete(deleteTargetId);
+            closeDeleteModal();
+            loadTable();
+            updateCounts();
+            showToast('تم حذف الشهادة بنجاح', 'success');
+        }
+
+        // =========== Clear Form ===========
+        function clearForm() {
+            document.getElementById('editId').value = '';
+            document.getElementById('testimonialForm').reset();
+        }
+
+        // =========== Reset DB ===========
+        function resetDB() {
+            if (confirm('هل تريد استعادة جميع الشهادات الافتراضية؟ سيتم حذف التعديلات الحالية.')) {
+                TestimonialsDB.reset();
+                loadTable();
+                updateCounts();
+                showToast('تم استعادة البيانات الافتراضية', 'success');
+            }
+        }
+
+        // =========== Export DB as JS File ===========
+        function exportDB() {
+            const all = TestimonialsDB.getAll();
+            const entriesJson = JSON.stringify(all, null, 8)
+                .split('\n')
+                .map((line, i) => i === 0 ? line : '        ' + line)
+                .join('\n');
+
+            const now = new Date().toLocaleString('ar-EG');
+            const fileContent = `/**
+ * ============================================================
+ * قاعدة بيانات شهادات العملاء - "قالوا عن تمرتك"
+ * ============================================================
+ * آخر تصدير: ${now}
+ * إجمالي الشهادات: ${all.length}
+ * ============================================================
+ * تعليمات الاستخدام:
+ *   ✏️  لإضافة / تعديل / حذف شهادة: افتح admin.html
+ *   💾  بعد التعديل: اضغط "حفظ في الملف" لتنزيل هذا الملف محدَّثاً
+ *   🔄  ضع الملف المُحمَّل مكان هذا الملف في مجلد الموقع
+ * ============================================================
+ */
+
+const TestimonialsDB = {
+
+    testimonials: ${entriesJson},
+
+    STORAGE_KEY: 'omar_testimonials_db',
+
+    getAll() {
+        const saved = localStorage.getItem(this.STORAGE_KEY);
+        if (saved) {
+            try {
+                const parsed = JSON.parse(saved);
+                if (Array.isArray(parsed)) return parsed;
+            } catch (e) {}
+        }
+        if (this.testimonials.length > 0) {
+            this.save(this.testimonials);
+        }
+        return [...this.testimonials];
+    },
+
+    save(data) {
+        localStorage.setItem(this.STORAGE_KEY, JSON.stringify(data));
+    },
+
+    add(testimonial) {
+        const all = this.getAll();
+        const newId = all.length > 0 ? Math.max(...all.map(t => t.id)) + 1 : 1;
+        const newItem = {
+            id: newId,
+            name: String(testimonial.name).trim(),
+            role: String(testimonial.role || 'عميل مميز').trim(),
+            text: String(testimonial.text).trim(),
+            stars: Math.min(5, Math.max(1, parseInt(testimonial.stars) || 5)),
+            date: new Date().toISOString().split('T')[0]
+        };
+        all.push(newItem);
+        this.save(all);
+        return newItem;
+    },
+
+    update(id, updatedData) {
+        const all = this.getAll();
+        const index = all.findIndex(t => t.id === id);
+        if (index !== -1) {
+            all[index] = {
+                ...all[index],
+                name: String(updatedData.name || all[index].name).trim(),
+                role: String(updatedData.role || all[index].role).trim(),
+                text: String(updatedData.text || all[index].text).trim(),
+                stars: Math.min(5, Math.max(1, parseInt(updatedData.stars) || all[index].stars)),
+            };
+            this.save(all);
+            return true;
+        }
+        return false;
+    },
+
+    delete(id) {
+        const filtered = this.getAll().filter(t => t.id !== id);
+        this.save(filtered);
+        return filtered;
+    },
+
+    reset() {
+        localStorage.removeItem(this.STORAGE_KEY);
+        return [...this.testimonials];
+    },
+
+    exportAsJsFile() { window.TestimonialsDB.save(this.getAll()); },
+
+    renderCard(testimonial) {
+        const stars = '⭐'.repeat(testimonial.stars || 5);
+        return \`
+        <div class="testimonial-card" data-id="\${testimonial.id}">
+            <i class="fas fa-quote-right quote-icon"></i>
+            <div class="testimonial-stars">\${stars}</div>
+            <p>"\${testimonial.text}"</p>
+            <h4>\${testimonial.name}</h4>
+            <span class="role">\${testimonial.role}</span>
+        </div>
+        \`;
+    }
+};
+
+window.TestimonialsDB = TestimonialsDB;
+`;
+
+            const blob = new Blob([fileContent], { type: 'text/javascript;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'testimonials-db.js';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 3000);
+
+            showToast(`✅ تم تحميل الملف (${all.length} شهادة) - ضعه مكان testimonials-db.js`, 'success');
+        }
+
+        // =========== Live Preview ===========
+        function loadPreview() {
+            const grid = document.getElementById('previewGrid');
+            const all = TestimonialsDB.getAll();
+
+            if (all.length === 0) {
+                grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1">
+                    <i class="fas fa-comment-slash"></i>
+                    <p>لا توجد شهادات في قاعدة البيانات بعد. أضف شهادة من قسم "إضافة شهادة".</p>
+                </div>`;
+                return;
+            }
+
+            grid.innerHTML = all.map(t => `
+                <div class="preview-card">
+                    <div class="p-actions">
+                        <button class="btn btn-edit btn-sm" onclick="editTestimonial(${t.id}); showSection('add');">
+                            <i class="fas fa-pen"></i>
+                        </button>
+                        <button class="btn btn-danger btn-sm" onclick="openDeleteModal(${t.id}, '${t.name.replace(/'/g, "&apos;")}')"> 
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                    <div class="quote-i"><i class="fas fa-quote-right"></i></div>
+                    <div class="p-stars">${'⭐'.repeat(t.stars || 5)}</div>
+                    <p class="p-text">"${t.text}"</p>
+                    <div class="p-name">${t.name}</div>
+                    <div class="p-role">${t.role} · ${t.date || ''}</div>
+                </div>
+            `).join('');
+        }
+
+        // =========== Counts ===========
+        function updateCounts() {
+            const count = TestimonialsDB.getAll().length;
+            document.getElementById('totalCount').textContent = count;
+            document.getElementById('listCount').textContent = count;
+        }
+
+        // =========== Toast ===========
+        function showToast(msg, type = 'success') {
+            const toast = document.getElementById('toast');
+            const msgEl = document.getElementById('toastMsg');
+            const icon = toast.querySelector('i');
+
+            toast.className = `toast ${type}`;
+            msgEl.textContent = msg;
+            icon.className = type === 'success' ? 'fas fa-check-circle' : 'fas fa-exclamation-circle';
+
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        // Close modal on outside click
+        document.getElementById('deleteModal').addEventListener('click', function (e) {
+            if (e.target === this) closeDeleteModal();
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,25 @@
+{
+  "name": "تمرتك - تمور فاخرة محشوة",
+  "short_name": "تمرتك",
+  "description": "تمرتك - تشكيلة راقية من التمور الفاخرة المحشوة بأجود أنواع المكسرات",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#fdfbf7",
+  "theme_color": "#3e2723",
+  "icons": [
+    {
+      "src": "assets/logo-tamratak.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/logo-tamratak.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

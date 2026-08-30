@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بطاقة الهدية الرقمية | تمرتك للتمور</title>
+    <meta name="description"
+        content="صمّم بطاقة هدية رقمية مخصصة من تمرتك للتمور الفاخرة - شاركها عبر واتساب أو حمّلها صورة">
+    <link rel="icon" href="assets/logo-tamratak.png" type="image/png">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700;900&family=Scheherazade+New:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="giftcard.css">
+    <link rel="stylesheet" href="enhancements.css">
+</head>
+
+<body>
+    <nav class="gc-nav">
+        <a href="index.html" class="gc-brand">
+            <img src="assets/logo-tamratak.png" alt="تمرتك">
+            <span>تمرتك</span>
+        </a>
+        <ul class="gc-links">
+            <li><a href="index.html">الرئيسية</a></li>
+            <li><a href="seasons.html">المناسبات</a></li>
+            <li><a href="order.html" class="gc-cta">اطلب الآن</a></li>
+        </ul>
+    </nav>
+
+    <div class="gc-stars" id="gcStars"></div>
+
+    <main class="gc-main">
+        <div class="gc-container">
+            <!-- TITLE -->
+            <div class="gc-page-head">
+                <div class="gc-tag">✉️ جديد</div>
+                <h1 class="gc-page-title">بطاقة الهدية <span class="gc-gold">الرقمية</span></h1>
+                <p class="gc-page-sub">صمّم بطاقتك في 30 ثانية وشاركها مباشرةً عبر واتساب أو احفظها صورة</p>
+            </div>
+
+            <div class="gc-layout">
+                <!-- CONTROLS -->
+                <div class="gc-controls">
+                    <!-- Templates -->
+                    <div class="gc-block">
+                        <div class="gc-block-title"><i class="fas fa-palette"></i> اختر التصميم</div>
+                        <div class="gc-templates">
+                            <div class="gc-tpl active" data-tpl="gold" onclick="setTemplate('gold')">
+                                <div class="gc-tpl-preview" style="background:linear-gradient(135deg,#3e2723,#c5a059)">
+                                </div>
+                                <span>ذهبي فاخر</span>
+                            </div>
+                            <div class="gc-tpl" data-tpl="dark" onclick="setTemplate('dark')">
+                                <div class="gc-tpl-preview" style="background:linear-gradient(135deg,#0d0d0d,#1a1a2e)">
+                                </div>
+                                <span>أسود فخم</span>
+                            </div>
+                            <div class="gc-tpl" data-tpl="ramadan" onclick="setTemplate('ramadan')">
+                                <div class="gc-tpl-preview" style="background:linear-gradient(135deg,#0e0820,#7b2fbf)">
+                                </div>
+                                <span>رمضاني</span>
+                            </div>
+                            <div class="gc-tpl" data-tpl="nature" onclick="setTemplate('nature')">
+                                <div class="gc-tpl-preview" style="background:linear-gradient(135deg,#1a2a0a,#2d5a20)">
+                                </div>
+                                <span>طبيعي أخضر</span>
+                            </div>
+                            <div class="gc-tpl" data-tpl="rose" onclick="setTemplate('rose')">
+                                <div class="gc-tpl-preview" style="background:linear-gradient(135deg,#2a0a1a,#8b2252)">
+                                </div>
+                                <span>ورد وردي</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sender & Receiver -->
+                    <div class="gc-block">
+                        <div class="gc-block-title"><i class="fas fa-users"></i> المُرسِل والمُستقبِل</div>
+                        <div class="gc-field">
+                            <label for="gcTo">إلى (اسم المُهدى إليه) *</label>
+                            <input id="gcTo" type="text" placeholder="مثال: أستاذة سارة" maxlength="40"
+                                oninput="updatePreview()">
+                        </div>
+                        <div class="gc-field">
+                            <label for="gcFrom">من (اسمك) *</label>
+                            <input id="gcFrom" type="text" placeholder="مثال: عائلة محمد" maxlength="40"
+                                oninput="updatePreview()">
+                        </div>
+                    </div>
+
+                    <!-- Message -->
+                    <div class="gc-block">
+                        <div class="gc-block-title"><i class="fas fa-pen-nib"></i> رسالة التهنئة</div>
+                        <div class="gc-quick-msgs">
+                            <button onclick="setMsg(this)"
+                                data-msg="بمناسبة رمضان الكريم.. تقبّل الله طاعتكم 🌙">رمضان</button>
+                            <button onclick="setMsg(this)"
+                                data-msg="كل عام وأنتم بخير بمناسبة العيد المبارك 🎊">عيد</button>
+                            <button onclick="setMsg(this)" data-msg="ألف مبروك على هذا النجاح المستحق 🎓">تخرج</button>
+                            <button onclick="setMsg(this)"
+                                data-msg="بالرفاه والبنين، مبروك الزواج السعيد 💍">زفاف</button>
+                            <button onclick="setMsg(this)"
+                                data-msg="كل عام وأنتم بخير بمناسبة عيد ميلادك 🎂">ميلاد</button>
+                        </div>
+                        <div class="gc-field">
+                            <label for="gcMsg">رسالة مخصصة</label>
+                            <textarea id="gcMsg" rows="3" placeholder="اكتب رسالتك هنا..." maxlength="180"
+                                oninput="updatePreview()"></textarea>
+                            <div class="gc-char-count"><span id="charCount">0</span>/180</div>
+                        </div>
+                    </div>
+
+                    <!-- Gift Value (optional) -->
+                    <div class="gc-block">
+                        <div class="gc-block-title"><i class="fas fa-tag"></i> قيمة الهدية (اختياري)</div>
+                        <div class="gc-field">
+                            <label for="gcValue">المبلغ بالجنيه (يظهر على البطاقة)</label>
+                            <input id="gcValue" type="number" placeholder="مثال: 200" min="0" max="9999"
+                                oninput="updatePreview()">
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="gc-actions">
+                        <button class="gc-btn gc-btn-dl" id="downloadBtn" onclick="downloadCard()">
+                            <i class="fas fa-download"></i> تحميل صورة
+                        </button>
+                        <button class="gc-btn gc-btn-wa" id="shareWaBtn" onclick="shareWhatsApp()">
+                            <i class="fab fa-whatsapp"></i> شارك عبر واتساب
+                        </button>
+                        <button class="gc-btn gc-btn-reset" onclick="resetCard()">
+                            <i class="fas fa-redo"></i> إعادة ضبط
+                        </button>
+                    </div>
+                </div>
+
+                <!-- CANVAS PREVIEW -->
+                <div class="gc-preview-wrap">
+                    <div class="gc-preview-label"><i class="fas fa-eye"></i> معاينة مباشرة</div>
+                    <div class="gc-canvas-container">
+                        <canvas id="giftCanvas" width="750" height="450"></canvas>
+                    </div>
+                    <div class="gc-preview-tip"><i class="fas fa-info-circle"></i> البطاقة تتحدث فورياً مع كل تغيير
+                    </div>
+                </div>
+            </div>
+
+            <!-- HOW TO USE -->
+            <div class="gc-how">
+                <div class="gc-how-title">كيف تستخدم البطاقة؟</div>
+                <div class="gc-how-steps">
+                    <div class="gc-how-step"><span class="gc-how-num">١</span>
+                        <p>اختر التصميم الذي يناسب مناسبتك</p>
+                    </div>
+                    <div class="gc-how-step"><span class="gc-how-num">٢</span>
+                        <p>أضف اسم المُهدى إليه ورسالة تهنئة</p>
+                    </div>
+                    <div class="gc-how-step"><span class="gc-how-num">٣</span>
+                        <p>حمّل البطاقة صورة أو شاركها مباشرةً على واتساب</p>
+                    </div>
+                    <div class="gc-how-step"><span class="gc-how-num">٤</span>
+                        <p>اطلب علبة التمور المرفقة مع البطاقة</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="gc-footer">
+        <p>جميع الحقوق محفوظة &copy; 2026 تمرتك للتمور الفاخرة &nbsp;|&nbsp;
+            <a href="index.html">الرئيسية</a> &nbsp;|&nbsp;
+            <a href="seasons.html">المناسبات</a> &nbsp;|&nbsp;
+            <a href="order.html">اطلب الآن</a>
+        </p>
+    </footer>
+
+    <a href="https://wa.me/201558438468" class="gc-float-wa" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+    <script src="giftcard.js"></script>
+    <script src="enhancements.js"></script>
+</body>
+
+</html>
